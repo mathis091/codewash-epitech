@@ -5,14 +5,14 @@ const AURA_TYPES = ['rainbow', 'frost', 'shadow', 'lava', 'gradient', 'sparkle',
 
 // Aura adjectives mapping
 export const AURA_ADJECTIVES = {
-    'frost': 'Frozen',
-    'lava': 'Flaming',
-    'shadow': 'Shadowy',
-    'rainbow': 'Prismatic',
-    'gradient': 'Shifting',
-    'sparkle': 'Glittering',
-    'plasma': 'Volatile',
-    'nature': 'Overgrown'
+  frost: 'Frozen',
+  lava: 'Flaming',
+  shadow: 'Shadowy',
+  rainbow: 'Prismatic',
+  gradient: 'Shifting',
+  sparkle: 'Glittering',
+  plasma: 'Volatile',
+  nature: 'Overgrown',
 };
 
 /**
@@ -20,7 +20,7 @@ export const AURA_ADJECTIVES = {
  * @returns {string} Random aura type from AURA_TYPES
  */
 export const getRandomAura = () => {
-    return AURA_TYPES[Math.floor(Math.random() * AURA_TYPES.length)];
+  return AURA_TYPES[Math.floor(Math.random() * AURA_TYPES.length)];
 };
 
 /**
@@ -30,15 +30,13 @@ export const getRandomAura = () => {
  * @returns {object} Object with mobName, mobSrc, aura, and displayName
  */
 export const generateMobWithAura = (mobName, mobSrc) => {
-    const aura = getRandomAura();
-    const displayName = AURA_ADJECTIVES[aura] 
-        ? `${AURA_ADJECTIVES[aura]} ${mobName}` 
-        : mobName;
-    
-    return {
-        mobName,
-        mobSrc,
-        aura,
-        displayName
-    };
+  const aura = getRandomAura();
+  const displayName = AURA_ADJECTIVES[aura] ? `${AURA_ADJECTIVES[aura]} ${mobName}` : mobName;
+
+  return {
+    mobName,
+    mobSrc,
+    aura,
+    displayName,
+  };
 };

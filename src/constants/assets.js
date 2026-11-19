@@ -31,7 +31,7 @@ const assets = {
     button: 'assets/ui/button.png',
     healthBar: 'assets/ui/health_bar.png',
     // Add more UI asset paths here
-  }
+  },
 };
 
 export default assets;
