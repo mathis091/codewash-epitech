@@ -4,8 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
+    "start": "npm run electron:dev",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
