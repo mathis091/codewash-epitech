@@ -37,17 +37,18 @@ On Windows, run `npm ci` instead of `./scripts/setup.sh`.
 
 ## Available commands
 
-| Command                  | What it does                                                             |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `./scripts/setup.sh`     | Checks the Node version and installs the exact dependencies (`npm ci`)   |
-| `npm run dev`            | Vite dev server with hot reload (browser)                                |
-| `npm start`              | Production build + launch in Electron (alias of `electron:dev`)          |
-| `npm run build`          | Production build into `dist/`                                            |
-| `npm run preview`        | Serves the `dist/` build in the browser                                  |
-| `npm run lint`           | ESLint                                                                   |
-| `npm run format`         | Formats the whole repo with Prettier                                     |
-| `npm run format:check`   | Checks formatting without writing (used by CI)                           |
-| `npm run electron:build` | Builds the portable Windows `.exe` into `release/` (Windows target only) |
+| Command                          | What it does                                                             |
+| -------------------------------- | ------------------------------------------------------------------------ |
+| `./scripts/setup.sh`             | Checks the Node version and installs the exact dependencies (`npm ci`)   |
+| `npm run dev`                    | Vite dev server with hot reload (browser)                                |
+| `npm start`                      | Production build + launch in Electron (alias of `electron:dev`)          |
+| `npm run build`                  | Production build into `dist/`                                            |
+| `npm run preview`                | Serves the `dist/` build in the browser                                  |
+| `npm run lint`                   | ESLint                                                                   |
+| `npm run format`                 | Formats the whole repo with Prettier                                     |
+| `npm run format:check`           | Checks formatting without writing (used by CI)                           |
+| `npm run electron:build`         | Builds the portable Windows `.exe` into `release/` (Windows target only) |
+| `node scripts/metrics.mjs <ref>` | Quality metrics report of a git ref (see [docs/DEBT.md](docs/DEBT.md))   |
 
 A pre-commit hook (husky + lint-staged) runs ESLint and Prettier on staged files automatically.
 
@@ -60,7 +61,7 @@ src/components/       UI: skill cards, drawers (menu/settings/cosmetics), modals
 src/constants/        Game data, achievements, asset paths
 src/utils/            Game helpers, achievements, sound manager
 public/assets/        Images, sounds and themes (served as-is)
-docs/                 Project documentation
+docs/                 Project documentation (debt register: docs/DEBT.md, metrics: docs/metrics/)
 .github/workflows/    CI (lint, format, build), Windows .exe build (on tags), Epitech mirror
 ```
 
