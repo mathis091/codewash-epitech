@@ -233,43 +233,43 @@ Bold: P1 items.
 
 Sorted by priority score. **Mission** marks items that a mission of the subject will have to deal with.
 
-| ID  | Title                                                         | Category        | S   | L   | E   | Score | Priority | Mission       | Status      | Issue |
-| --- | ------------------------------------------------------------- | --------------- | --- | --- | --- | ----- | -------- | ------------- | ----------- | ----- |
-| D01 | Sound effects never play                                      | Bug             | 3   | 5   | 1   | 60 %  | P1       |               | Open        |       |
-| D04 | Switching profile leaks stats and cosmetics between profiles  | Bug / data      | 4   | 4   | 2   | 51 %  | P1       |               | Open        |       |
-| D08 | No tests, no coverage                                         | Testability     | 4   | 5   | 3   | 48 %  | P1       | All           | Open        |       |
-| D09 | Randomness, clock and I/O not injectable                      | Testability     | 4   | 5   | 3   | 48 %  | P1       | All           | Open        |       |
-| D21 | 241 MB of assets, 200 MB of uncompressed WAV music            | Performance     | 3   | 5   | 2   | 48 %  | P1       | Performance   | Open        |       |
-| D02 | Memory and Simon sounds point to missing files                | Bug             | 2   | 5   | 1   | 40 %  | P2       |               | Open        |       |
-| D24 | Silent errors, console noise, no error boundary               | Error handling  | 3   | 4   | 2   | 38 %  | P2       | Bug reporting | Open        |       |
-| D03 | A corrupted save crashes the game at startup                  | Bug / data      | 4   | 2   | 1   | 32 %  | P2       |               | Open        |       |
-| D35 | Missing architecture docs, ADRs, runbook, changelog           | Documentation   | 2   | 5   | 2   | 32 %  | P2       | All           | In progress |       |
-| D05 | Speech recognition handlers use stale state                   | Bug             | 3   | 4   | 3   | 29 %  | P2       |               | Open        |       |
-| D06 | Speech recognition probably unavailable in the Electron build | Risk            | 4   | 3   | 3   | 29 %  | P2       |               | Open        |       |
-| D12 | Persistence scattered, unversioned, migration by if-chains    | Architecture    | 4   | 3   | 3   | 29 %  | P2       |               | Open        |       |
-| D15 | Per-game parallel fields and if-chains                        | Architecture    | 3   | 4   | 3   | 29 %  | P2       | New game      | Open        |       |
-| D25 | Vulnerable dependencies, CI on deprecated Node 20             | Tooling         | 3   | 3   | 2   | 29 %  | P2       |               | Open        |       |
-| D22 | 1 169 lines of CSS inside a JS component                      | Performance     | 2   | 4   | 2   | 26 %  | P2       | Performance   | Open        |       |
-| D32 | Progression magic numbers repeated across files               | Maintainability | 2   | 4   | 2   | 26 %  | P2       | New game+     | Open        |       |
-| D18 | Theme system incomplete                                       | Feature debt    | 3   | 5   | 4   | 24 %  | P3       | Themes        | Open        |       |
-| D20 | Bug report button is a placeholder                            | Feature debt    | 2   | 5   | 3   | 24 %  | P3       | Bug reporting | Open        |       |
-| D26 | Lint gaps and rule suppressions                               | Tooling         | 2   | 3   | 1   | 24 %  | P3       |               | Open        |       |
-| D28 | Login dates recorded in UTC                                   | Bug             | 2   | 3   | 1   | 24 %  | P3       |               | Open        |       |
-| D07 | Side effects inside React state updaters                      | Bug-prone       | 3   | 3   | 3   | 22 %  | P3       |               | Open        |       |
-| D17 | Dead code and orphan files                                    | Dead code       | 1   | 5   | 1   | 20 %  | P3       |               | Open        |       |
-| D27 | Rank-up notification always shows the Wood badge              | Bug             | 1   | 5   | 1   | 20 %  | P3       |               | Open        |       |
-| D30 | Volume settings are not saved                                 | Bug / UX        | 1   | 5   | 1   | 20 %  | P3       |               | Open        |       |
-| D31 | Biased shuffle in the memory game                             | Bug             | 1   | 5   | 1   | 20 %  | P3       |               | Open        |       |
-| D11 | Combat and progression rules buried in `handleSuccessHit`     | Architecture    | 3   | 4   | 4   | 19 %  | P3       | New game+     | Open        |       |
-| D13 | Mutable module-level globals in `soundManager`                | Globals         | 2   | 3   | 2   | 19 %  | P3       | Themes        | Open        |       |
-| D16 | Copy-pasted blocks in drawers and modals                      | Duplication     | 2   | 3   | 2   | 19 %  | P3       |               | Open        |       |
-| D29 | Notification timers never cleared                             | Bug             | 2   | 3   | 2   | 19 %  | P3       |               | Open        |       |
-| D19 | All text hard-coded in English                                | Feature debt    | 2   | 5   | 4   | 16 %  | P3       | Translation   | Open        |       |
-| D23 | Parental check hard-coded in the client                       | Security        | 3   | 2   | 3   | 14 %  | P3       |               | Open        |       |
-| D33 | Minecraft branding hard-coded                                 | Legal / brand   | 3   | 3   | 4   | 14 %  | P3       | Themes        | Open        |       |
-| D34 | Electron packaging tied to Windows and to the package name    | Operations      | 2   | 2   | 2   | 13 %  | P3       |               | Open        |       |
-| D10 | `App.jsx` god component                                       | Architecture    | 3   | 5   | 5   | 12 %  | P3       | All           | Open        |       |
-| D14 | `SkillCard.jsx` god component                                 | Architecture    | 3   | 4   | 5   | 10 %  | P4       | Themes, games | Open        |       |
+| ID  | Title                                                         | Category        | S   | L   | E   | Score | Priority | Mission       | Status      | Issue                                                  |
+| --- | ------------------------------------------------------------- | --------------- | --- | --- | --- | ----- | -------- | ------------- | ----------- | ------------------------------------------------------ |
+| D01 | Sound effects never play                                      | Bug             | 3   | 5   | 1   | 60 %  | P1       |               | Open        | [#6](https://github.com/mathis091/Codewash/issues/6)   |
+| D04 | Switching profile leaks stats and cosmetics between profiles  | Bug / data      | 4   | 4   | 2   | 51 %  | P1       |               | Open        | [#9](https://github.com/mathis091/Codewash/issues/9)   |
+| D08 | No tests, no coverage                                         | Testability     | 4   | 5   | 3   | 48 %  | P1       | All           | Open        | [#13](https://github.com/mathis091/Codewash/issues/13) |
+| D09 | Randomness, clock and I/O not injectable                      | Testability     | 4   | 5   | 3   | 48 %  | P1       | All           | Open        | [#14](https://github.com/mathis091/Codewash/issues/14) |
+| D21 | 241 MB of assets, 200 MB of uncompressed WAV music            | Performance     | 3   | 5   | 2   | 48 %  | P1       | Performance   | Open        | [#26](https://github.com/mathis091/Codewash/issues/26) |
+| D02 | Memory and Simon sounds point to missing files                | Bug             | 2   | 5   | 1   | 40 %  | P2       |               | Open        | [#7](https://github.com/mathis091/Codewash/issues/7)   |
+| D24 | Silent errors, console noise, no error boundary               | Error handling  | 3   | 4   | 2   | 38 %  | P2       | Bug reporting | Open        | [#29](https://github.com/mathis091/Codewash/issues/29) |
+| D03 | A corrupted save crashes the game at startup                  | Bug / data      | 4   | 2   | 1   | 32 %  | P2       |               | Open        | [#8](https://github.com/mathis091/Codewash/issues/8)   |
+| D35 | Missing architecture docs, ADRs, runbook, changelog           | Documentation   | 2   | 5   | 2   | 32 %  | P2       | All           | In progress | [#40](https://github.com/mathis091/Codewash/issues/40) |
+| D05 | Speech recognition handlers use stale state                   | Bug             | 3   | 4   | 3   | 29 %  | P2       |               | Open        | [#10](https://github.com/mathis091/Codewash/issues/10) |
+| D06 | Speech recognition probably unavailable in the Electron build | Risk            | 4   | 3   | 3   | 29 %  | P2       |               | Open        | [#11](https://github.com/mathis091/Codewash/issues/11) |
+| D12 | Persistence scattered, unversioned, migration by if-chains    | Architecture    | 4   | 3   | 3   | 29 %  | P2       |               | Open        | [#17](https://github.com/mathis091/Codewash/issues/17) |
+| D15 | Per-game parallel fields and if-chains                        | Architecture    | 3   | 4   | 3   | 29 %  | P2       | New game      | Open        | [#20](https://github.com/mathis091/Codewash/issues/20) |
+| D25 | Vulnerable dependencies, CI on deprecated Node 20             | Tooling         | 3   | 3   | 2   | 29 %  | P2       |               | Open        | [#30](https://github.com/mathis091/Codewash/issues/30) |
+| D22 | 1 169 lines of CSS inside a JS component                      | Performance     | 2   | 4   | 2   | 26 %  | P2       | Performance   | Open        | [#27](https://github.com/mathis091/Codewash/issues/27) |
+| D32 | Progression magic numbers repeated across files               | Maintainability | 2   | 4   | 2   | 26 %  | P2       | New game+     | Open        | [#37](https://github.com/mathis091/Codewash/issues/37) |
+| D18 | Theme system incomplete                                       | Feature debt    | 3   | 5   | 4   | 24 %  | P3       | Themes        | Open        | [#23](https://github.com/mathis091/Codewash/issues/23) |
+| D20 | Bug report button is a placeholder                            | Feature debt    | 2   | 5   | 3   | 24 %  | P3       | Bug reporting | Open        | [#25](https://github.com/mathis091/Codewash/issues/25) |
+| D26 | Lint gaps and rule suppressions                               | Tooling         | 2   | 3   | 1   | 24 %  | P3       |               | Open        | [#31](https://github.com/mathis091/Codewash/issues/31) |
+| D28 | Login dates recorded in UTC                                   | Bug             | 2   | 3   | 1   | 24 %  | P3       |               | Open        | [#33](https://github.com/mathis091/Codewash/issues/33) |
+| D07 | Side effects inside React state updaters                      | Bug-prone       | 3   | 3   | 3   | 22 %  | P3       |               | Open        | [#12](https://github.com/mathis091/Codewash/issues/12) |
+| D17 | Dead code and orphan files                                    | Dead code       | 1   | 5   | 1   | 20 %  | P3       |               | Open        | [#22](https://github.com/mathis091/Codewash/issues/22) |
+| D27 | Rank-up notification always shows the Wood badge              | Bug             | 1   | 5   | 1   | 20 %  | P3       |               | Open        | [#32](https://github.com/mathis091/Codewash/issues/32) |
+| D30 | Volume settings are not saved                                 | Bug / UX        | 1   | 5   | 1   | 20 %  | P3       |               | Open        | [#35](https://github.com/mathis091/Codewash/issues/35) |
+| D31 | Biased shuffle in the memory game                             | Bug             | 1   | 5   | 1   | 20 %  | P3       |               | Open        | [#36](https://github.com/mathis091/Codewash/issues/36) |
+| D11 | Combat and progression rules buried in `handleSuccessHit`     | Architecture    | 3   | 4   | 4   | 19 %  | P3       | New game+     | Open        | [#16](https://github.com/mathis091/Codewash/issues/16) |
+| D13 | Mutable module-level globals in `soundManager`                | Globals         | 2   | 3   | 2   | 19 %  | P3       | Themes        | Open        | [#18](https://github.com/mathis091/Codewash/issues/18) |
+| D16 | Copy-pasted blocks in drawers and modals                      | Duplication     | 2   | 3   | 2   | 19 %  | P3       |               | Open        | [#21](https://github.com/mathis091/Codewash/issues/21) |
+| D29 | Notification timers never cleared                             | Bug             | 2   | 3   | 2   | 19 %  | P3       |               | Open        | [#34](https://github.com/mathis091/Codewash/issues/34) |
+| D19 | All text hard-coded in English                                | Feature debt    | 2   | 5   | 4   | 16 %  | P3       | Translation   | Open        | [#24](https://github.com/mathis091/Codewash/issues/24) |
+| D23 | Parental check hard-coded in the client                       | Security        | 3   | 2   | 3   | 14 %  | P3       |               | Open        | [#28](https://github.com/mathis091/Codewash/issues/28) |
+| D33 | Minecraft branding hard-coded                                 | Legal / brand   | 3   | 3   | 4   | 14 %  | P3       | Themes        | Open        | [#38](https://github.com/mathis091/Codewash/issues/38) |
+| D34 | Electron packaging tied to Windows and to the package name    | Operations      | 2   | 2   | 2   | 13 %  | P3       |               | Open        | [#39](https://github.com/mathis091/Codewash/issues/39) |
+| D10 | `App.jsx` god component                                       | Architecture    | 3   | 5   | 5   | 12 %  | P3       | All           | Open        | [#15](https://github.com/mathis091/Codewash/issues/15) |
+| D14 | `SkillCard.jsx` god component                                 | Architecture    | 3   | 4   | 5   | 10 %  | P4       | Themes, games | Open        | [#19](https://github.com/mathis091/Codewash/issues/19) |
 
 ## 6. Item details
 
