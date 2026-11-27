@@ -222,13 +222,13 @@ Items with E = 5 are split into smaller issues; each part is scored on its own.
 
 Severity × likelihood; the effort of each item is in parentheses. Top-right is the most dangerous.
 
-| Severity \ Likelihood | 1 Rare | 2 Unusual | 3 Some                                           | 4 Frequent                                                 | 5 Certain                                      |
-| --------------------- | ------ | --------- | ------------------------------------------------ | ---------------------------------------------------------- | ---------------------------------------------- |
-| **5 Critical**        |        |           |                                                  |                                                            |                                                |
-| **4 Major**           |        | D03 (E1)  | D06 (E3), D12 (E3)                               | **D04 (E2)**                                               | **D08 (E3), D09 (E3)**                         |
-| **3 Moderate**        |        | D23 (E3)  | D07 (E3), D25 (E2), D33 (E4)                     | D05 (E3), D11 (E4), D14 (E5), D15 (E3), D24 (E2), D36 (E2) | **D01 (E1)**, D10 (E5), D18 (E4), **D21 (E2)** |
-| **2 Minor**           |        | D34 (E2)  | D13 (E2), D16 (E2), D26 (E1), D28 (E1), D29 (E2) | D22 (E2), D32 (E2)                                         | D02 (E1), D19 (E4), D20 (E3), D35 (E2)         |
-| **1 Cosmetic**        |        |           |                                                  |                                                            | D17 (E1), D27 (E1), D30 (E1), D31 (E1)         |
+| Severity \ Likelihood | 1 Rare | 2 Unusual | 3 Some                                                     | 4 Frequent                                                 | 5 Certain                                      |
+| --------------------- | ------ | --------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------- |
+| **5 Critical**        |        |           |                                                            |                                                            |                                                |
+| **4 Major**           |        | D03 (E1)  | D06 (E3), D12 (E3)                                         | **D04 (E2)**                                               | **D08 (E3), D09 (E3)**                         |
+| **3 Moderate**        |        | D23 (E3)  | D07 (E3), D25 (E2), D33 (E4)                               | D05 (E3), D11 (E4), D14 (E5), D15 (E3), D24 (E2), D36 (E2) | **D01 (E1)**, D10 (E5), D18 (E4), **D21 (E2)** |
+| **2 Minor**           |        | D34 (E2)  | D13 (E2), D16 (E2), D26 (E1), D28 (E1), D29 (E2), D38 (E1) | D22 (E2), D32 (E2)                                         | D02 (E1), D19 (E4), D20 (E3), D35 (E2)         |
+| **1 Cosmetic**        |        |           |                                                            |                                                            | D17 (E1), D27 (E1), D30 (E1), D31 (E1)         |
 
 Bold: P1 items.
 
@@ -259,6 +259,7 @@ Sorted by priority score. **Mission** marks items that a mission of the subject 
 | D20 | Bug report button is a placeholder                            | Feature debt    | 2   | 5   | 3   | 24 %  | P3       | Bug reporting | Open        | [#25](https://github.com/mathis091/Codewash/issues/25) |
 | D26 | Lint gaps and rule suppressions                               | Tooling         | 2   | 3   | 1   | 24 %  | P3       |               | Open        | [#31](https://github.com/mathis091/Codewash/issues/31) |
 | D28 | Login dates recorded in UTC                                   | Bug             | 2   | 3   | 1   | 24 %  | P3       |               | Open        | [#33](https://github.com/mathis091/Codewash/issues/33) |
+| D38 | Subtraction can ask for a negative answer                     | Bug             | 2   | 3   | 1   | 24 %  | P3       |               | Open        | [#46](https://github.com/mathis091/Codewash/issues/46) |
 | D07 | Side effects inside React state updaters                      | Bug-prone       | 3   | 3   | 3   | 22 %  | P3       |               | Open        | [#12](https://github.com/mathis091/Codewash/issues/12) |
 | D17 | Dead code and orphan files                                    | Dead code       | 1   | 5   | 1   | 20 %  | P3       |               | Open        | [#22](https://github.com/mathis091/Codewash/issues/22) |
 | D27 | Rank-up notification always shows the Wood badge              | Bug             | 1   | 5   | 1   | 20 %  | P3       |               | Open        | [#32](https://github.com/mathis091/Codewash/issues/32) |
@@ -592,6 +593,16 @@ Cost: what the debt makes us lose while it stays. Risk: what can break, for whom
 - **Risk**: the rule rests on the discipline of the reviewers. Plan: every refactoring PR adds
   `'<file>': { lines: 80 }` and every mission PR adds `'<folder>/**': { lines: 100 }` to the thresholds;
   the thresholds are fixed floors (the CI fails only below them, no `autoUpdate`).
+
+### D38 Subtraction can ask for a negative answer
+
+- **Location**: `src/utils/gameUtils.js:272-278` (`generateMathProblem`, case `'-'`).
+- **Smell**: the first operand is drawn from `range` (`[0, 20]` from difficulty 3), the second from
+  `1` to the first one. When the first operand is `0`, the problem is `0 - 1 = ?` with the answer `-1`,
+  although the comment says "Ensure positive result". Found by the characterization tests of `gameUtils`.
+- **Cost**: a question that a young child is taught to be impossible; the numeric keyboard of a tablet
+  may have no `-` key.
+- **Risk**: players of the math game from difficulty 3, about 1 subtraction out of 21.
 
 ## 7. Attack plan
 

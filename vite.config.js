@@ -16,7 +16,13 @@ export default defineConfig({
       // Fixed floors: the CI fails only below them (no autoUpdate). Global floor = coverage measured
       // when the tests were set up. Add a line per refactored file (80 % of lines) and per mission
       // folder (100 %), e.g. 'src/utils/gameUtils.js': { lines: 80 }, 'src/features/i18n/**': { lines: 100 }.
-      thresholds: { lines: 3, statements: 3, functions: 3, branches: 0 },
+      thresholds: {
+        lines: 3,
+        statements: 3,
+        functions: 3,
+        branches: 0,
+        'src/utils/gameUtils.js': { lines: 80 },
+      },
     },
   },
 });

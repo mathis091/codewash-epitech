@@ -13,6 +13,7 @@ pull request and, when relevant, the debt item (see `docs/DEBT.md`).
 - `scripts/metrics.mjs` and the baseline measures (#3)
 - Technical debt register with a midterm snapshot (#4) and an issue template for debt items (#5)
 - Vitest, a coverage report and a test step in the CI (D08, #43)
+- Characterization tests of `gameUtils`, 80 % line threshold on the file (D08)
 
 ### Changed
 
