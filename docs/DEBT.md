@@ -24,18 +24,18 @@ Contents: [1. Metrics](#1-metrics) · [2. Code map](#2-code-map) · [3. Scoring 
 Measured with `scripts/metrics.mjs` (tools and pinned versions are listed in each report). Each
 snapshot is a generated report in [`docs/metrics/`](metrics/), never edited by hand.
 
-| Metric                                   | Baseline (received) | Baseline (formatted) |
-| ---------------------------------------- | ------------------- | -------------------- |
-| Test coverage                            | 0 % (no tests)      | 0 % (no tests)       |
-| Lines of code (`src/`, `electron/`)      | 5 832               | 6 807                |
-| Largest file (`App.jsx`)                 | 1 210               | 1 365                |
-| Functions with cyclomatic complexity >10 | 14 / 396            | 14 / 396             |
-| Max cyclomatic complexity (`SkillCard`)  | 107                 | 107                  |
-| Duplicated lines (jscpd)                 | 5.99 %              | 3.75 %               |
-| JS bundle (gzip)                         | 99.0 kB             | 99.0 kB              |
-| Static assets (`public/`)                | 240.9 MB            | 240.9 MB             |
-| `npm audit` (critical / high)            | 1 / 20              | 1 / 20               |
-| Report                                   | [baseline][r-base]  | [formatted][r-fmt]   |
+| Metric                                   | Baseline (received) | Baseline (formatted) | After test setup |
+| ---------------------------------------- | ------------------- | -------------------- | ---------------- |
+| Test coverage                            | 0 % (no tests)      | 0 % (no tests)       | 3.36 % of lines  |
+| Lines of code (`src/`, `electron/`)      | 5 832               | 6 807                | –                |
+| Largest file (`App.jsx`)                 | 1 210               | 1 365                | –                |
+| Functions with cyclomatic complexity >10 | 14 / 396            | 14 / 396             | –                |
+| Max cyclomatic complexity (`SkillCard`)  | 107                 | 107                  | –                |
+| Duplicated lines (jscpd)                 | 5.99 %              | 3.75 %               | –                |
+| JS bundle (gzip)                         | 99.0 kB             | 99.0 kB              | –                |
+| Static assets (`public/`)                | 240.9 MB            | 240.9 MB             | –                |
+| `npm audit` (critical / high)            | 1 / 20              | 1 / 20               | –                |
+| Report                                   | [baseline][r-base]  | [formatted][r-fmt]   | –                |
 
 [r-base]: metrics/baseline.md
 [r-fmt]: metrics/baseline-formatted.md
@@ -44,6 +44,9 @@ snapshot is a generated report in [`docs/metrics/`](metrics/), never edited by h
 - **Baseline (formatted)**: commit `85c62e9`, the same code after the Prettier reformat (no logic
   change). Line counts and jscpd duplication depend on formatting, so **later measures are compared to
   this column**. Complexity, bundle and assets are unaffected by formatting.
+- **After test setup**: only the coverage was re-measured, with `npm run test:coverage` (Vitest
+  4.1.12, `@vitest/coverage-v8`) on 2026-11-27: 3.36 % of lines, 3.12 % of statements, 0.82 % of
+  branches, 3.24 % of functions.
 
 ### Reproduce a measure
 
@@ -219,13 +222,13 @@ Items with E = 5 are split into smaller issues; each part is scored on its own.
 
 Severity × likelihood; the effort of each item is in parentheses. Top-right is the most dangerous.
 
-| Severity \ Likelihood | 1 Rare | 2 Unusual | 3 Some                                           | 4 Frequent                                       | 5 Certain                                      |
-| --------------------- | ------ | --------- | ------------------------------------------------ | ------------------------------------------------ | ---------------------------------------------- |
-| **5 Critical**        |        |           |                                                  |                                                  |                                                |
-| **4 Major**           |        | D03 (E1)  | D06 (E3), D12 (E3)                               | **D04 (E2)**                                     | **D08 (E3), D09 (E3)**                         |
-| **3 Moderate**        |        | D23 (E3)  | D07 (E3), D25 (E2), D33 (E4)                     | D05 (E3), D11 (E4), D14 (E5), D15 (E3), D24 (E2) | **D01 (E1)**, D10 (E5), D18 (E4), **D21 (E2)** |
-| **2 Minor**           |        | D34 (E2)  | D13 (E2), D16 (E2), D26 (E1), D28 (E1), D29 (E2) | D22 (E2), D32 (E2)                               | D02 (E1), D19 (E4), D20 (E3), D35 (E2)         |
-| **1 Cosmetic**        |        |           |                                                  |                                                  | D17 (E1), D27 (E1), D30 (E1), D31 (E1)         |
+| Severity \ Likelihood | 1 Rare | 2 Unusual | 3 Some                                           | 4 Frequent                                                 | 5 Certain                                      |
+| --------------------- | ------ | --------- | ------------------------------------------------ | ---------------------------------------------------------- | ---------------------------------------------- |
+| **5 Critical**        |        |           |                                                  |                                                            |                                                |
+| **4 Major**           |        | D03 (E1)  | D06 (E3), D12 (E3)                               | **D04 (E2)**                                               | **D08 (E3), D09 (E3)**                         |
+| **3 Moderate**        |        | D23 (E3)  | D07 (E3), D25 (E2), D33 (E4)                     | D05 (E3), D11 (E4), D14 (E5), D15 (E3), D24 (E2), D36 (E2) | **D01 (E1)**, D10 (E5), D18 (E4), **D21 (E2)** |
+| **2 Minor**           |        | D34 (E2)  | D13 (E2), D16 (E2), D26 (E1), D28 (E1), D29 (E2) | D22 (E2), D32 (E2)                                         | D02 (E1), D19 (E4), D20 (E3), D35 (E2)         |
+| **1 Cosmetic**        |        |           |                                                  |                                                            | D17 (E1), D27 (E1), D30 (E1), D31 (E1)         |
 
 Bold: P1 items.
 
@@ -237,11 +240,12 @@ Sorted by priority score. **Mission** marks items that a mission of the subject 
 | --- | ------------------------------------------------------------- | --------------- | --- | --- | --- | ----- | -------- | ------------- | ----------- | ------------------------------------------------------ |
 | D01 | Sound effects never play                                      | Bug             | 3   | 5   | 1   | 60 %  | P1       |               | Open        | [#6](https://github.com/mathis091/Codewash/issues/6)   |
 | D04 | Switching profile leaks stats and cosmetics between profiles  | Bug / data      | 4   | 4   | 2   | 51 %  | P1       |               | Open        | [#9](https://github.com/mathis091/Codewash/issues/9)   |
-| D08 | No tests, no coverage                                         | Testability     | 4   | 5   | 3   | 48 %  | P1       | All           | Open        | [#13](https://github.com/mathis091/Codewash/issues/13) |
+| D08 | No tests, no coverage                                         | Testability     | 4   | 5   | 3   | 48 %  | P1       | All           | In progress | [#13](https://github.com/mathis091/Codewash/issues/13) |
 | D09 | Randomness, clock and I/O not injectable                      | Testability     | 4   | 5   | 3   | 48 %  | P1       | All           | Open        | [#14](https://github.com/mathis091/Codewash/issues/14) |
 | D21 | 241 MB of assets, 200 MB of uncompressed WAV music            | Performance     | 3   | 5   | 2   | 48 %  | P1       | Performance   | Open        | [#26](https://github.com/mathis091/Codewash/issues/26) |
 | D02 | Memory and Simon sounds point to missing files                | Bug             | 2   | 5   | 1   | 40 %  | P2       |               | Open        | [#7](https://github.com/mathis091/Codewash/issues/7)   |
 | D24 | Silent errors, console noise, no error boundary               | Error handling  | 3   | 4   | 2   | 38 %  | P2       | Bug reporting | Open        | [#29](https://github.com/mathis091/Codewash/issues/29) |
+| D36 | Coverage gate is only a global floor                          | Testability     | 3   | 4   | 2   | 38 %  | P2       | All           | Open        | [#42](https://github.com/mathis091/Codewash/issues/42) |
 | D03 | A corrupted save crashes the game at startup                  | Bug / data      | 4   | 2   | 1   | 32 %  | P2       |               | Open        | [#8](https://github.com/mathis091/Codewash/issues/8)   |
 | D35 | Missing architecture docs, ADRs, runbook, changelog           | Documentation   | 2   | 5   | 2   | 32 %  | P2       | All           | In progress | [#40](https://github.com/mathis091/Codewash/issues/40) |
 | D05 | Speech recognition handlers use stale state                   | Bug             | 3   | 4   | 3   | 29 %  | P2       |               | Open        | [#10](https://github.com/mathis091/Codewash/issues/10) |
@@ -349,6 +353,10 @@ Cost: what the debt makes us lose while it stays. Risk: what can break, for whom
 - **Cost**: every change is verified by hand; no refactoring can be proven safe.
 - **Risk**: regressions reach players unnoticed. Mandatory deliverable (characterization tests, 100 %
   coverage of new lines, 80 % of modified lines).
+- **Progress**: PR #43 adds Vitest, a coverage report, a test step in the CI and a first
+  characterization test (`getRandomBoss`, with `Math.random` faked by `vi.spyOn` until D09 provides a
+  seam). Coverage went from 0 % to 3.36 % of lines (2026-11-27). The characterization tests of the
+  critical flows (section 7) are still to write, so the item stays in progress.
 
 ### D09 Randomness, clock and I/O not injectable
 
@@ -573,12 +581,24 @@ Cost: what the debt makes us lose while it stays. Risk: what can break, for whom
 - **Cost**: onboarding depends on asking someone.
 - **Risk**: knowledge lost at handover. Mandatory deliverable.
 
+### D36 Coverage gate is only a global floor
+
+- **Location**: `vite.config.js` (`test.coverage.thresholds`), `.github/workflows/ci.yml`.
+- **Smell**: the only threshold is a global floor of 3 % (the coverage measured when Vitest was set
+  up). The project rule is a fixed threshold of 80 % of lines on each refactored file and 100 % on each
+  mission folder (new features), and none of these per-path thresholds exists yet.
+- **Cost**: a pull request can add untested code without turning the CI red, as long as the global rate
+  stays above 3 %.
+- **Risk**: the rule rests on the discipline of the reviewers. Plan: every refactoring PR adds
+  `'<file>': { lines: 80 }` and every mission PR adds `'<folder>/**': { lines: 100 }` to the thresholds;
+  the thresholds are fixed floors (the CI fails only below them, no `autoUpdate`).
+
 ## 7. Attack plan
 
 | Phase                        | Items                                       | Why in this order                                                                                                   |
 | ---------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | 0. Make it run (done)        | D35 (README), metrics                       | Nobody can work on a project they cannot launch or measure.                                                         |
-| 1. Safety net                | D08, D09 (minimal seams), D26               | Nothing else can be proven safe without tests. Seams first, only where tests need them.                             |
+| 1. Safety net (in progress)  | D08, D09 (minimal seams), D26, D36          | Nothing else can be proven safe without tests. Seams first, only where tests need them.                             |
 | 2. Quick wins on player bugs | D01, D02, D04, D03, D27, D30, D17           | Visible to players, cheap (E ≤ 2), each one protected by a characterization test written in phase 1.                |
 | 3. Isolate I/O and rules     | D12, D24, D11, D15, D13, D05, D06, D07, D32 | Storage, audio and speech behind small modules, combat rules as pure functions: this is what the missions build on. |
 | 4. Missions                  | D21, D22, D18, D33, D19, D20, D14, D10      | Each mission cleans the area it touches (scout rule) instead of a big-bang rewrite.                                 |

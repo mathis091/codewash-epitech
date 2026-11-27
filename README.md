@@ -11,11 +11,11 @@ app with **Electron** (a portable Windows `.exe` in the original delivery).
 
 ## Prerequisites
 
-| Tool    | Version                              | Check           |
-| ------- | ------------------------------------ | --------------- |
-| Node.js | **>= 20** (CI uses 20, see `.nvmrc`) | `node -v`       |
-| npm     | comes with Node.js                   | `npm -v`        |
-| git     | any                                  | `git --version` |
+| Tool    | Version                                 | Check           |
+| ------- | --------------------------------------- | --------------- |
+| Node.js | **>= 20.19** (CI uses 20, see `.nvmrc`) | `node -v`       |
+| npm     | comes with Node.js                      | `npm -v`        |
+| git     | any                                     | `git --version` |
 
 Tested on Linux (Arch, Node 22). On Windows/macOS the same `npm` commands apply.
 
@@ -47,6 +47,9 @@ On Windows, run `npm ci` instead of `./scripts/setup.sh`.
 | `npm run lint`                   | ESLint                                                                   |
 | `npm run format`                 | Formats the whole repo with Prettier                                     |
 | `npm run format:check`           | Checks formatting without writing (used by CI)                           |
+| `npm test`                       | Runs all tests once                                                      |
+| `npm run test:watch`             | Re-runs the tests on every change                                        |
+| `npm run test:coverage`          | Tests + coverage report in `coverage/` (used by CI)                      |
 | `npm run electron:build`         | Builds the portable Windows `.exe` into `release/` (Windows target only) |
 | `node scripts/metrics.mjs <ref>` | Quality metrics report of a git ref (see [docs/DEBT.md](docs/DEBT.md))   |
 
@@ -79,7 +82,7 @@ Progress is stored in the browser's `localStorage` (keys such as `heroSkills_*`,
 - **Electron exits immediately with a sandbox error** (`chrome-sandbox ... is owned by root and has mode 4755`):
   some distributions (e.g. Ubuntu >= 23.10) restrict unprivileged user namespaces. For local development
   only, run `npm run build && npx electron . --no-sandbox`.
-- **`npm ci` fails with an engine/syntax error**: your Node.js is too old. Install Node 20+
+- **`npm ci` fails with an engine/syntax error**: your Node.js is too old. Install Node 20.19+
   (`nvm install && nvm use` reads `.nvmrc`).
 - **Port 5173 already in use**: Vite picks the next free port and prints it; or run `npm run dev -- --port 3000`.
 - **Microphone / reading game**: it relies on the Web Speech API (`webkitSpeechRecognition`), see

@@ -3,18 +3,17 @@
 # Checks the toolchain, then installs the exact dependency tree from package-lock.json.
 set -euo pipefail
 
-REQUIRED_NODE_MAJOR=20
+REQUIRED_NODE=20.19 # jsdom (tests) needs >= 20.19
 
 cd "$(dirname "$0")/.."
 
 if ! command -v node >/dev/null 2>&1; then
-  echo "error: Node.js is not installed. Install Node.js >= ${REQUIRED_NODE_MAJOR} (see README.md)." >&2
+  echo "error: Node.js is not installed. Install Node.js >= ${REQUIRED_NODE} (see README.md)." >&2
   exit 1
 fi
 
-node_major=$(node -p 'process.versions.node.split(".")[0]')
-if [ "$node_major" -lt "$REQUIRED_NODE_MAJOR" ]; then
-  echo "error: Node.js $(node -v) found, >= ${REQUIRED_NODE_MAJOR} required (try: nvm use)." >&2
+if ! node -e 'const [a, b] = process.argv[1].split(".").map(Number), [x, y] = process.versions.node.split(".").map(Number); process.exit(x > a || (x === a && y >= b) ? 0 : 1)' "$REQUIRED_NODE"; then
+  echo "error: Node.js $(node -v) found, >= ${REQUIRED_NODE} required (try: nvm use)." >&2
   exit 1
 fi
 
