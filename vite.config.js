@@ -21,6 +21,7 @@ export default defineConfig({
         statements: 3,
         functions: 3,
         branches: 0,
+        'src/utils/mobDisplayUtils.js': { lines: 80 },
         'src/utils/achievementUtils.js': { lines: 80 },
         'src/utils/gameUtils.js': { lines: 80 },
       },
